@@ -19,3 +19,21 @@ variable "databricks_client_secret" {
   type        = string
   sensitive   = true
 }
+
+variable "prefix" {
+  description = "Prefix for resource naming (must be globally unique for S3)"
+  type        = string
+}
+
+variable "admin_user_name" {
+  description = "Admin user name"
+  type        = string
+}
+
+variable "tags" {
+  default = {}
+}
+
+variable "cidr_block" {
+  default = "10.4.0.0/16"
+}
