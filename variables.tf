@@ -20,6 +20,11 @@ variable "databricks_client_secret" {
   sensitive   = true
 }
 
+variable "unity_catalog_metastore_admin" {
+  description = "Username of the user to be set as unity catalog metastore admin"
+  type        = string
+}
+
 variable "prefix" {
   description = "Prefix for resource naming (must be globally unique for S3)"
   type        = string

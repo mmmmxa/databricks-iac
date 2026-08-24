@@ -13,6 +13,11 @@ resource "databricks_cluster" "learning" {
   data_security_mode       = "SINGLE_USER"
   single_user_name         = data.databricks_user.me.user_name
 
+  aws_attributes {
+    availability = "ON_DEMAND"
+    zone_id      = "auto"
+  }
+
   spark_conf = {
     "spark.databricks.cluster.profile" = "singleNode"
     "spark.master"                     = "local[*]"

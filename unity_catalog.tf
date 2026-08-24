@@ -1,3 +1,8 @@
+data "databricks_metastore" "this" {
+  provider = databricks.mws
+  name     = var.unity_catalog_metastore_admin
+}
+
 data "aws_caller_identity" "current" {}
 
 locals {
@@ -96,6 +101,6 @@ resource "databricks_grants" "learning_catalog" {
 
   grant {
     principal  = "account users"
-    privileges = ["USE_CATALOG", "USE_SCHEMA", "CREATE_TABLE", "CREATE_SCHEMA"]
+    privileges = ["USE_CATALOG", "USE_SCHEMA", "CREATE_TABLE", "CREATE_SCHEMA", "CREATE_VOLUME"]
   }
 }
