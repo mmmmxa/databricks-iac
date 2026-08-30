@@ -25,6 +25,12 @@ variable "unity_catalog_metastore_admin" {
   type        = string
 }
 
+variable "catalogs" {
+  description = "List of Unity Catalog catalog names to create, each with its own bucket"
+  type        = list(string)
+  default     = ["learning", "iggy-sandbox"]
+}
+
 variable "prefix" {
   description = "Prefix for resource naming (must be globally unique for S3)"
   type        = string
