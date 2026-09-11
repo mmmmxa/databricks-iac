@@ -105,6 +105,17 @@ resource "databricks_external_location" "this" {
   enable_file_events = false
 }
 
+resource "databricks_grants" "external_location" {
+  for_each          = local.uc
+  provider          = databricks.workspace_dev
+  external_location = databricks_external_location.this[each.key].name
+
+  grant {
+    principal  = "account users"
+    privileges = ["ALL_PRIVILEGES"]
+  }
+}
+
 resource "databricks_catalog" "this" {
   for_each      = local.uc
   provider      = databricks.workspace_dev
@@ -140,4 +151,55 @@ resource "databricks_grants" "this" {
 moved {
   from = databricks_grants.learning_catalog
   to   = databricks_grants.this
+}
+
+data "aws_iam_policy_document" "ec2_assume_role" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["ec2.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "ec2_role" {
+  name               = "default-ec2-role"
+  assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+}
+
+data "aws_iam_policy_document" "s3_write" {
+  statement {
+    sid    = "BucketLevelActions"
+    effect = "Allow"
+    actions = [
+      "s3:ListBucket"
+    ]
+    resources = [aws_s3_bucket.unity_catalog["iggy-sandbox"].arn]
+  }
+
+  statement {
+    sid    = "ObjectLevelActions"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:PutObjectAcl",
+      "s3:AbortMultipartUpload"
+    ]
+    resources = ["${aws_s3_bucket.unity_catalog["iggy-sandbox"].arn}/*"]
+  }
+}
+
+resource "aws_iam_role_policy" "s3_write" {
+  name   = "allow-write-uc-bucket"
+  role   = aws_iam_role.ec2_role.id
+  policy = data.aws_iam_policy_document.s3_write.json
+}
+
+resource "aws_iam_instance_profile" "ec2_profile" {
+  name = "default-ec2-instance-profile"
+  role = aws_iam_role.ec2_role.name
 }

@@ -47,3 +47,4 @@ resource "databricks_mws_storage_configurations" "this" {
   bucket_name                = aws_s3_bucket.root_storage.bucket
   storage_configuration_name = "${var.prefix}-storage"
 }
+
