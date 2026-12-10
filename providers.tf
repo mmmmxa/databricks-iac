@@ -1,6 +1,15 @@
 provider "aws" {
   region  = var.region
   profile = "databricks-iac"
+
+  # Every AWS resource from this config gets these tags, so leftovers can be found with:
+  #   aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=databricks-iac
+  default_tags {
+    tags = {
+      Project   = "databricks-iac"
+      ManagedBy = "terraform"
+    }
+  }
 }
 
 provider "databricks" {
