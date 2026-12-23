@@ -20,17 +20,6 @@ variable "databricks_client_secret" {
   sensitive   = true
 }
 
-variable "unity_catalog_metastore_admin" {
-  description = "Username of the user to be set as unity catalog metastore admin"
-  type        = string
-}
-
-variable "catalogs" {
-  description = "List of Unity Catalog catalog names to create, each with its own bucket"
-  type        = list(string)
-  default     = ["learning", "iggy-sandbox"]
-}
-
 variable "prefix" {
   description = "Prefix for resource naming (must be globally unique for S3)"
   type        = string
@@ -42,9 +31,7 @@ variable "admin_user_name" {
 }
 
 variable "tags" {
+  type    = map(string)
   default = {}
 }
 
-variable "cidr_block" {
-  default = "10.4.0.0/16"
-}

@@ -46,5 +46,8 @@ resource "databricks_mws_storage_configurations" "this" {
   account_id                 = var.databricks_account_id
   bucket_name                = aws_s3_bucket.root_storage.bucket
   storage_configuration_name = "${var.prefix}-storage"
-}
 
+  # Databricks validates bucket access when the workspace is created,
+  # so the bucket policy granting that access must exist first.
+  depends_on = [aws_s3_bucket_policy.root_bucket_policy]
+}
